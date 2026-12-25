@@ -4,8 +4,8 @@ Author: **Juan Oliver** (with AI assistance for code and write-up), December 202
 
 Conjecture 1 of [Barrett, Evans, Hall and Kempton, arXiv:2201.04225](https://arxiv.org/abs/2201.04225) gives a lower bound for the algebraic connectivity λ₂ of a graph in terms of its number of far vertices. This repository contains:
 
-- an exhaustive computer verification for **all connected graphs on n ≤ 11 vertices**, and for all those on 12 vertices with at most 24 edges (no counterexample);
-- the complete list of **equality cases** for n = 8–11 (and n = 12 with ≤ 24 edges), which all belong to one family (balanced double brooms);
+- an exhaustive computer verification for **all connected graphs on n ≤ 12 vertices** (no counterexample);
+- the complete list of **equality cases** for n = 8–12; all of them checked so far (n = 8–11, and n = 12 with ≤ 24 edges) belong to one family (balanced double brooms);
 - a proof of the conjecture when the graph has **exactly one vertex of eccentricity ≤ 2**;
 - a reformulation of the open cases as an extremal problem of Fallat–Kirkland type.
 
@@ -29,11 +29,13 @@ The authors prove it for diameter ≤ 2, diameter ≥ 5, trees, cycles and the f
 | 9 | 261,080 | 167,549 | 56 | 0 |
 | 10 | 11,716,571 | 7,558,634 | 275 | 0 |
 | 11 | 1,006,700,565 | 636,104,972 | 1,252 | 0 |
-| 12 (only graphs with ≤ 24 edges) | 2,898,318,345 | 2,842,943,497 | 957 | 0 |
+| 12 | 164,059,824,106 | 99,899,853,912 | 13,651 | 0 |
 
-Equality means λ₂ − bound < 10⁻⁹ (in practice the equality cases come out at about 10⁻¹⁵, i.e. rounding). A violation would be λ₂ − bound < −10⁻⁷. Graphs of diameter ≤ 2 or ≥ 5 are skipped because those cases are proved. The n = 11 run took 7 minutes on 2 cores; the partial n = 12 run (≤ 24 edges) took 29 minutes.
+For n = 12 the 6,370 connected graphs with ≥ 56 edges are not generated: they all have diameter ≤ 2, a proved case (together with them the total is 164,059,830,476, the number of connected graphs on 12 vertices, OEIS A001349). The n = 12 run was done in two parts: ≤ 24 edges (2,898,318,345 graphs, 957 equality cases) and 25–55 edges (161,161,505,761 graphs, 12,694 equality cases).
 
-`results/equality_cases/nN.g6` lists every equality case in graph6 format. All 2,567 of them (n = 8–12) are balanced double brooms (see NOTES.md).
+Equality means λ₂ − bound < 10⁻⁹ (in practice the equality cases come out at about 10⁻¹⁵, i.e. rounding). A violation would be λ₂ − bound < −10⁻⁷. Graphs of diameter ≤ 2 or ≥ 5 are skipped because those cases are proved. The n = 11 run took 7 minutes on 2 cores; the n = 12 run took 29 minutes for ≤ 24 edges and about 13 hours for 25–55 edges.
+
+`results/equality_cases/nN.g6` lists every equality case in graph6 format (for n = 12, so far only the 957 cases with ≤ 24 edges). All 2,567 of those (n = 8–11, and n = 12 with ≤ 24 edges) are balanced double brooms (see NOTES.md); the 12,694 equality cases of n = 12 with 25–55 edges have not yet been checked against this family. In total there are 15,261 equality cases for n = 8–12.
 
 ## Reproducing
 
