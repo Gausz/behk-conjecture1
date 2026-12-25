@@ -14,7 +14,7 @@ If the radius is ≥ 3, every vertex lies in D, so k = n/2 and f_n(n/2) = 0 ≤ 
 
 ## 2. Equality cases: balanced double brooms
 
-Every equality case found for n = 8–11 (1,610 graphs) has this structure:
+Every equality case found for n = 8–12 (15,261 graphs) has this structure:
 
 1. two adjacent vertices a, b;
 2. D is split into two halves of size k, one half having a as its only neighbour outside D, the other b; arbitrary edges inside each half, none between the halves;
@@ -24,7 +24,7 @@ All of them have diameter 3 and a cut vertex. Using the antisymmetric vector (a 
 
 Closest non-equality graphs: the same broom with unbalanced halves (j+1, j). Their gap tends to 0 but stays positive: 0.0036 (n = 10), 0.00053 (n = 20), 0.00008 (n = 40).
 
-**Conjectured characterization.** λ₂(G) = f_n(k) if and only if G is a balanced double broom. (Verified for n ≤ 11.)
+**Conjectured characterization.** λ₂(G) = f_n(k) if and only if G is a balanced double broom. (Verified for n ≤ 12: every equality case found is a balanced double broom, and conversely the number of non-isomorphic balanced double brooms, counted exactly by Pólya enumeration, is 27, 56, 275, 1,252 and 13,651 for n = 8–12, equal to the number of equality cases found.)
 
 ## 3. Theorem: the case c = 1
 
