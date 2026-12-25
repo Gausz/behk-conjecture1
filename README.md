@@ -5,7 +5,7 @@ Author: **Juan Oliver** (with AI assistance for code and write-up), December 202
 Conjecture 1 of [Barrett, Evans, Hall and Kempton, arXiv:2201.04225](https://arxiv.org/abs/2201.04225) gives a lower bound for the algebraic connectivity λ₂ of a graph in terms of its number of far vertices. This repository contains:
 
 - an exhaustive computer verification for **all connected graphs on n ≤ 12 vertices** (no counterexample);
-- the complete list of **equality cases** for n = 8–12; all of them checked so far (n = 8–11, and n = 12 with ≤ 24 edges) belong to one family (balanced double brooms);
+- the complete list of **equality cases** for n = 8–12 (15,261 graphs), which all belong to one family (balanced double brooms), and whose number matches an exact count of that family;
 - a proof of the conjecture when the graph has **exactly one vertex of eccentricity ≤ 2**;
 - a reformulation of the open cases as an extremal problem of Fallat–Kirkland type.
 
@@ -35,7 +35,7 @@ For n = 12 the 6,370 connected graphs with ≥ 56 edges are not generated: they 
 
 Equality means λ₂ − bound < 10⁻⁹ (in practice the equality cases come out at about 10⁻¹⁵, i.e. rounding). A violation would be λ₂ − bound < −10⁻⁷. Graphs of diameter ≤ 2 or ≥ 5 are skipped because those cases are proved. The n = 11 run took 7 minutes on 2 cores; the n = 12 run took 29 minutes for ≤ 24 edges and about 13 hours for 25–55 edges.
 
-`results/equality_cases/nN.g6` lists every equality case in graph6 format (for n = 12, so far only the 957 cases with ≤ 24 edges). All 2,567 of those (n = 8–11, and n = 12 with ≤ 24 edges) are balanced double brooms (see NOTES.md); the 12,694 equality cases of n = 12 with 25–55 edges have not yet been checked against this family. In total there are 15,261 equality cases for n = 8–12.
+`results/equality_cases/` lists every equality case in graph6 format (`nN.g6`; for n = 12 in two files, `n12_le24edges.g6` and `n12_25to55edges.g6`). All 15,261 of them (n = 8–12) are balanced double brooms (see NOTES.md). Conversely, an exact count of the non-isomorphic balanced double brooms (Pólya enumeration of their three free parts: the graphs inside the two halves, unordered, and the graph on the common vertices) gives 27, 56, 275, 1,252 and 13,651 for n = 8–12, exactly the numbers of equality cases found. So for n ≤ 12 the equality cases are exactly the balanced double brooms.
 
 ## Reproducing
 
